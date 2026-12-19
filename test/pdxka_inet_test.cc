@@ -1,7 +1,7 @@
 /**
  * @file pdxka_inet_test.cc
  * @author Derek Huang
- * @brief C++ program to check if Intener connection is available
+ * @brief C++ program to check if Internet connection is available
  * @copyright MIT License
  *
  * @file
