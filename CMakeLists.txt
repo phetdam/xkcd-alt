@@ -207,7 +207,12 @@ list(SORT PDXKA_BOOST_COMPONENTS)
 string(REPLACE ";" " " PDXKA_BOOST_COMPONENTS_STRING "${PDXKA_BOOST_COMPONENTS}")
 message(STATUS "Boost components: ${PDXKA_BOOST_COMPONENTS_STRING}")
 # find Boost headers and any components
+# note: use Boost's own config module directly for newer CMake versions
 set(PDXKA_BOOST_VERSION 1.71)
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.30)
+    cmake_policy(PUSH)
+    cmake_policy(SET CMP0167 NEW)
+endif()
 # if compiled components are requested
 if(PDXKA_BOOST_COMPONENTS)
     find_package(
@@ -218,6 +223,10 @@ else()
     find_package(Boost ${PDXKA_BOOST_VERSION} REQUIRED)
 endif()
 message(STATUS "Boost version: ${Boost_VERSION_STRING}")
+# reset policy stack
+if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.30)
+    cmake_policy(POP)
+endif()
 # need to be able to make HTTPS request. note: CMake errors on Windows, as the
 # generated curl-config Bash script of course cannot be run by CMD
 set(PDXKA_CURL_VERSION 7.68)
